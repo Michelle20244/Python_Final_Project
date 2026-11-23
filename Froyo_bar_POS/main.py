@@ -1,54 +1,137 @@
-from datetime import datetime
-from pathlib import Path
+import employees
+import orders
+import print_orders
 
 import streamlit as st
-import read_menu
+
+st.set_page_config(page_title="Froyo Bar POS", page_icon="🍦", layout="wide")
+
+st.markdown(
+    """
+<style>
+/* Main background */
+.stApp {
+    background-color: #FFF7FB;
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #B83270;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Buttons */
+.stButton > button {
+    background-color: #F5A9C8;
+    color: #682B49;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.stButton > button:hover {
+    background-color: #E77CAC;
+    color: white;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #FCE4EF;
+}
+
+/* Input fields */
+div[data-baseweb="select"] > div,
+.stNumberInput input,
+.stTextInput input {
+    border-radius: 10px;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background-color: white;
+    padding: 18px;
+    border-radius: 15px;
+    border: 1px solid #F7D7E5;
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"])
+
+with tab1:
+    st.subheader("Choose Your Flavor")
+
+    flavors = ["Vanilla", "Chocolate", "Twist", "Cake Batter", "Marshmallow", "Matcha"]
+
+    flavor = st.radio("Available Flavors", flavors, horizontal=True)
+
+    ounces = st.number_input("Weight (oz)", min_value=1.0, value=5.0, step=0.5)
+
+with tab2:
+    st.subheader("Add Your Toppings")
+
+    toppings = st.multiselect(
+        "Select Toppings",
+        ["Strawberries", "Sprinkles", "Oreos", "Chocolate Chips", "Gummy Bears"],
+    )
+
+    sauce = st.selectbox(
+        "Choose a Sauce", ["None", "Chocolate", "Caramel", "Strawberry"]
+    )
+
+with tab3:
+    st.subheader("Your Order")
+
+    total = ounces * 1.50
+
+    st.write(f"**Flavor:** {flavor}")
+    st.write(f"**Weight:** {ounces} oz")
+    st.write(f"**Toppings:** {', '.join(toppings) or 'None'}")
+    st.write(f"**Sauce:** {sauce}")
+
+    st.metric("Total", f"${total:.2f}")
+
+    if st.button("💗 Complete Order", type="primary"):
+        st.success("Order completed!")
 
 
-st.title("Welcome to the Froyo Bar!")
+def main():
+    print("Welcome to the Froyo Bar!")
+    while True:
+        print("\n1. New order  2. View order  3. Edit order  4. Delete order")
+        print("5. View employee  6. Edit employee  7. Delete employee  8. Exit")
+        choice = input("Select an option (1-8): ").strip()
+        if choice == "1":
+            emp_id = employees.get_employee()
+            if emp_id is not None:
+                order_num = orders.get_order(emp_id)
+                if order_num:
+                    orders.confirm_order(order_num)
+                    print_orders.print_label(order_num, emp_id)
+        elif choice == "2":
+            orders.show_order(input("Order number: ").strip())
+        elif choice == "3":
+            orders.update_order(input("Order number: ").strip())
+        elif choice == "4":
+            orders.delete_order(input("Order number: ").strip())
+        elif choice == "5":
+            emp = employees.read_employee(input("Employee ID: ").strip())
+            print(emp if emp else "Employee not found.")
+        elif choice == "6":
+            employees.update_employee(input("Employee ID: ").strip())
+        elif choice == "7":
+            employees.delete_employee(input("Employee ID: ").strip())
+        elif choice == "8":
+            print("Goodbye!")
+            break
+        else:
+            print("Choose a number from 1 to 8.")
 
-menu = read_menu.read_menu()
 
-try:
-    flavors = [item.strip() for item in menu["FLAVORS"].split(",")]
-    toppings = [item.strip() for item in menu["TOPPINGS"].split(",")]
-    sauces = [item.strip() for item in menu["SAUCES"].split(",")]
-    price_per_ounce = float(menu["PRICES"])
-except (KeyError, ValueError):
-    st.error("Check that menu.txt has valid flavors, toppings, sauces, and price.")
-    st.stop()
+if __name__ == "__main__":
+    main()
 
-with st.form("order_form"):
-    employee_id = st.number_input("Employee ID", min_value=1, step=1)
-    first_name = st.text_input("First name")
-    last_name = st.text_input("Last name")
-
-    flavor = st.selectbox("Flavor", flavors)
-    topping = st.selectbox("Topping", toppings)
-    sauce = st.selectbox("Sauce", sauces)
-    ounces = st.number_input("Ounces", min_value=0.1, value=1.0, step=0.1)
-
-    submitted = st.form_submit_button("Place order")
-
-if submitted:
-    if not first_name.strip() or not last_name.strip():
-        st.error("Enter the employee's first and last name.")
-    else:
-        total = round(ounces * price_per_ounce, 2)
-        order_num = datetime.now().strftime("%Y%m%d%H%M%S%f")
-        order = {
-            "employee_id": int(employee_id),
-            "flavor": flavor,
-            "topping": topping,
-            "sauce": sauce,
-            "ounces": ounces,
-            "price_per_ounce": price_per_ounce,
-            "total": total,
-        }
-
-        orders_file = Path(__file__).with_name("all_orders.txt")
-        with orders_file.open("a", encoding="utf-8") as file:
-            file.write(f"{order_num}:{order}\n")
-
-        st.success(f"Order {order_num} saved. Total: ${total:.2f}")
-        st.write(order)
