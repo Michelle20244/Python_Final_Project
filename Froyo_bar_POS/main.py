@@ -1,11 +1,19 @@
-import employees
+import read_menu
 import orders
-import print_orders
+from froyo_order import FroyoOrder
+from print_orders import receipt_text
 
 import streamlit as st
 
 st.set_page_config(page_title="Froyo Bar POS", page_icon="🍦", layout="wide")
-
+st.title("🍦 Froyo Bar POS")
+st.write(
+    "Choose your flavor, customize your toppings, enter the weight, then review and complete your order."
+)
+st.warning(
+    "Allergy notice: Ingredient and allergen information has not been verified. Shared equipment may cause cross-contact. Ask staff for verified information before ordering; no item is confirmed allergy-safe."
+)
+menu = read_menu.read_menu()
 st.markdown(
     """
 <style>
@@ -63,6 +71,8 @@ div[data-testid="stMetric"] {
 tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"])
 
 with tab1:
+    st.header("Enter Employee ID")
+    employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
 
     flavors = ["Vanilla", "Chocolate", "Twist", "Cake Batter", "Marshmallow", "Matcha"]
