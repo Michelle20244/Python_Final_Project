@@ -83,8 +83,8 @@ with tab1:
 
     ounces = st.number_input("Weight (oz)", min_value=1.0, value=5.0, step=0.5)
     if st.button("Next ->", key="next_flavors"):
-    st.session_state.current_tab = "🍓 Toppings"
-    st.rerun()
+        st.session_state.current_tab = "🍓 Toppings"
+        st.rerun()
 with tab2:
     toppings = st.multiselect(
         "Select Toppings",
@@ -98,12 +98,12 @@ with tab2:
 
     with col1:
         if st.button("<- Back", key="back_toppings"):
-        st.session_state.current_tab = "🍦 Flavors"
-        st.rerun()
+            st.session_state.current_tab = "🍦 Flavors"
+            st.rerun()
     with col2:
         if st.button("Next ->", key="next_toppings"):
-        st.session_state.current_tab = "💳 Checkout"
-        st.rerun()
+            st.session_state.current_tab = "💳 Checkout"
+            st.rerun()
 
 with tab3:
     total = ounces * 1.50
@@ -116,8 +116,8 @@ with tab3:
     st.metric("Total", f"${total:.2f}")
 
     if st.button("<- Back", key="back_checkout"):
-    st.session_state.current_tab = "🍓 Toppings"
-    st.rerun()
+        st.session_state.current_tab = "🍓 Toppings"
+        st.rerun()
     
     if st.button("💗 Complete Order", type="primary"):
         st.success("Order completed!")
