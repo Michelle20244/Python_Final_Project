@@ -68,7 +68,7 @@ div[data-testid="stMetric"] {
 )
 def go_to_tab(tab_name):
     st.session_state.current_tab = tab_name
-tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], default=st.session_state.current_tab)
+tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], key="current_tab", on_change="rerun")
 
 with tab1:
     st.header("Enter Employee ID")
