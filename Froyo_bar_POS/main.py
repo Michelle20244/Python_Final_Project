@@ -106,8 +106,7 @@ with tab3:
     st.write(f"**Sauce:** {sauce}")
 
     st.metric("Total", f"${total:.2f}")
-
-   st.button("<- Back", key="back_checkout", onclick=go_to_tab, args=("🍓 Toppings",))
+    st.button("<- Back", key="back_checkout", onclick=go_to_tab, args=("🍓 Toppings",))
     
     if st.button("💗 Complete Order", type="primary"):
         st.success("Order completed!")
