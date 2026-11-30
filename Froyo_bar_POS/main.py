@@ -95,7 +95,7 @@ with tab2:
     with col1:
         st.button("<- Back", key="back_toppings", onclick=go_to_tab, args=("🍦 Flavors",))
     with col2:
-        st.button("Next ->", key="next_toppings", , onclick=go_to_tab, args=("💳 Checkout",))
+        st.button("Next ->", key="next_toppings", onclick=go_to_tab, args=("💳 Checkout",))
 
 with tab3:
     total = ounces * 1.50
@@ -107,7 +107,7 @@ with tab3:
 
     st.metric("Total", f"${total:.2f}")
 
-   st.button("<- Back", key="back_checkout", , onclick=go_to_tab, args=("🍓 Toppings",))
+   st.button("<- Back", key="back_checkout", onclick=go_to_tab, args=("🍓 Toppings",))
     
     if st.button("💗 Complete Order", type="primary"):
         st.success("Order completed!")
