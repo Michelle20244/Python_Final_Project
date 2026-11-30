@@ -73,10 +73,7 @@ def go_to_tab(tab_name):
 tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], default=st.session_state.current_tab)
 
 with tab1:
-if st.button("Next -->", key="next_flavors"):
-    st.session_state_current_tab = "🍓 Toppings"
-    st.rerun()
-    st.header("Enter Employee ID")
+    st.header("Enter Employee ID"
     employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
 
@@ -85,15 +82,10 @@ if st.button("Next -->", key="next_flavors"):
     flavor = st.radio("Available Flavors", flavors, horizontal=True)
 
     ounces = st.number_input("Weight (oz)", min_value=1.0, value=5.0, step=0.5)
-
+    if st.button("Next ->", key="next_flavors"):
+    st.session_state.current_tab = "🍓 Toppings"
+    st.rerun()
 with tab2:
-if st.button("<-- Back", key="back_toppings"):
-    st.session_state_current_tab = "🍦 Flavors"
-    st.rerun()
-if st.button("Next -->", key="next_toppings"):
-    st.session_state_current_tab = "💳 Checkout"
-    st.rerun()
-
     toppings = st.multiselect(
         "Select Toppings",
         ["Strawberries", "Sprinkles", "Oreos", "Chocolate Chips", "Gummy Bears"],
@@ -102,13 +94,18 @@ if st.button("Next -->", key="next_toppings"):
     sauce = st.selectbox(
         "Choose a Sauce", ["None", "Chocolate", "Caramel", "Strawberry"]
     )
+    col1, col2 = st.columns(2)
+
+    with col1:
+        if st.button("<- Back", key="back_toppings"):
+        st.session_state.current_tab = "🍦 Flavors"
+        st.rerun()
+    with col2:
+        if st.button("Next ->", key="next_toppings"):
+        st.session_state.current_tab = "💳 Checkout"
+        st.rerun()
 
 with tab3:
-if st.button("<-- Back", key="back_checkout"):
-    st.session_state_current_tab = "🍓 Toppings"
-    st.rerun()
-    st.subheader("Your Order")
-
     total = ounces * 1.50
 
     st.write(f"**Flavor:** {flavor}")
@@ -118,47 +115,9 @@ if st.button("<-- Back", key="back_checkout"):
 
     st.metric("Total", f"${total:.2f}")
 
+    if st.button("<- Back", key="back_checkout"):
+    st.session_state.current_tab = "🍓 Toppings"
+    st.rerun()
+    
     if st.button("💗 Complete Order", type="primary"):
         st.success("Order completed!")
-
-
-def main():
-    print("Welcome to the Froyo Bar!")
-    while True:
-        print("\n1. New order  2. View order  3. Edit order  4. Delete order")
-        print("5. View employee  6. Edit employee  7. Delete employee  8. Exit")
-        choice = input("Select an option (1-8): ").strip()
-        if choice == "1":
-            emp_id = employees.get_employee()
-            if emp_id is not None:
-                order_num = orders.get_order(emp_id)
-                if order_num:
-                    orders.confirm_order(order_num)
-                    print_orders.print_label(order_num, emp_id)
-        elif choice == "2":
-            orders.show_order(input("Order number: ").strip())
-        elif choice == "3":
-            orders.update_order(input("Order number: ").strip())
-        elif choice == "4":
-            orders.delete_order(input("Order number: ").strip())
-        elif choice == "5":
-            emp = employees.read_employee(input("Employee ID: ").strip())
-            print(emp if emp else "Employee not found.")
-        elif choice == "6":
-            employees.update_employee(input("Employee ID: ").strip())
-        elif choice == "7":
-            employees.delete_employee(input("Employee ID: ").strip())
-        elif choice == "8":
-            print("Goodbye!")
-            break
-        else:
-            print("Choose a number from 1 to 8.")
-
-
-if __name__ == "__main__":
-    main()
-
-
-if __name__ == "__main__":
-    main()
-
