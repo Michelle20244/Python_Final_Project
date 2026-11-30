@@ -69,15 +69,13 @@ div[data-testid="stMetric"] {
 if "current_tab" not in st.session_state:
     st.session_state.current_tab = "🍦 Flavors"
 def go_to_tab(tab_name):
-    st.session_state.current_tab
+    st.session_state.current_tab = tab_name
 tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], default=st.session_state.current_tab)
 
 with tab1:
-    st.button(
-        "Next -->",
-        key="next_flavors",
-        on_click=go_to_tab,
-        args=("🍓 Toppings",))
+    if st.button("Next -->", key="next_flavors"):
+        st.session_state_current_tab = "🍓 Toppings"
+        st.rerun()
     st.header("Enter Employee ID")
     employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
@@ -89,17 +87,12 @@ with tab1:
     ounces = st.number_input("Weight (oz)", min_value=1.0, value=5.0, step=0.5)
 
 with tab2:
-    st.button(
-        "<-- Back",
-        key="back_toppings",
-        on_click=go_to_tab,
-        args=("🍦 Flavors",))
-    st.button(
-            "Next -->",
-            key="next_toppings",
-            on_click=go_to_tab,
-            args=("💳 Checkout",))
-    st.subheader("Add Your Toppings")
+    if st.button("<-- Back", key="back_toppings"):
+        st.session_state_current_tab = "🍦 Flavors"
+        st.rerun()
+    if st.button("Next -->", key="next_toppings"):
+        st.session_state_current_tab = "💳 Checkout"
+        st.rerun()
 
     toppings = st.multiselect(
         "Select Toppings",
@@ -111,11 +104,9 @@ with tab2:
     )
 
 with tab3:
-    st.button(
-            "<-- Back",
-            key="back_checkout",
-            on_click=go_to_tab,
-            args=("🍓 Toppings",))
+      if st.button("<-- Back", key="back_checkout"):
+        st.session_state_current_tab = "🍓 Toppings"
+        st.rerun()
     st.subheader("Your Order")
 
     total = ounces * 1.50
