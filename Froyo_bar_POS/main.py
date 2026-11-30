@@ -77,7 +77,7 @@ with tab1:
         "Next -->",
         key="next_flavors",
         on_click=go_to_tab,
-        args=("🍓 Toppings,"))
+        args=("🍓 Toppings",))
     st.header("Enter Employee ID")
     employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
