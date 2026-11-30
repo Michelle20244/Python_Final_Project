@@ -67,7 +67,7 @@ div[data-testid="stMetric"] {
     unsafe_allow_html=True,
 )
 if "current_tab" not in st.session_state:
-    st.session_state.current_tab = "Flavors"
+    st.session_state.current_tab = "🍦 Flavors"
 def go_to_tab(tab_name):
     st.session_state.current_tab
 tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], default=st.session_state.current_tab)
