@@ -73,7 +73,7 @@ def go_to_tab(tab_name):
 tab1, tab2, tab3 = st.tabs(["🍦 Flavors", "🍓 Toppings", "💳 Checkout"], default=st.session_state.current_tab)
 
 with tab1:
-    st.header("Enter Employee ID"
+    st.header("Enter Employee ID")
     employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
 
