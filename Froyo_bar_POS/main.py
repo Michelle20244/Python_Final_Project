@@ -77,7 +77,7 @@ with tab1:
         "Next -->",
         key="next_flavors",
         on_click=go_to_tab,
-        args=("Toppings,"))
+        args=("🍓 Toppings,"))
     st.header("Enter Employee ID")
     employee = st.text_input("Employee ID", key="employee")
     st.subheader("Choose Your Flavor")
@@ -93,12 +93,12 @@ with tab2:
         "<-- Back",
         key="back_toppings",
         on_click=go_to_tab,
-        args=("Flavors",))
+        args=("🍦 Flavors",))
     st.button(
             "Next -->",
             key="next_toppings",
             on_click=go_to_tab,
-            args=("Checkout",))
+            args=("💳 Checkout",))
     st.subheader("Add Your Toppings")
 
     toppings = st.multiselect(
@@ -115,7 +115,7 @@ with tab3:
             "<-- Back",
             key="back_checkout",
             on_click=go_to_tab,
-            args=("Toppings",))
+            args=("🍓 Toppings",))
     st.subheader("Your Order")
 
     total = ounces * 1.50
