@@ -1,7 +1,6 @@
 import read_menu
 import orders
 from froyo_order import FroyoOrder
-from print_orders import receipt_text
 
 import streamlit as st
 
